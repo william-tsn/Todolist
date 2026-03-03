@@ -9,7 +9,7 @@ export default function TodoList() {
         filter === "all" ? true : filter === "done" ? t.completed : !t.completed
     );
     return (
-        <View style={styles.container}>
+        <View style={{ paddingLeft: 20, paddingTop: 20, paddingRight: 40, flex: 1 }}>
             <Text style={styles.title}>TodoList</Text>
             <TextInput
                 style={styles.input}
@@ -34,6 +34,8 @@ export default function TodoList() {
                 <Text style={styles.Btn} onPress={() => setFilter("todo")}>Non faits</Text>
             </View>
             <FlatList
+                style={{ marginTop: 10, flex: 1 }}              
+                contentContainerStyle={{ paddingBottom: 700 }}     
                 data={filtered}
                 keyExtractor={i => i.id.toString()}
                 renderItem={({ item }) => (
@@ -75,8 +77,7 @@ export default function TodoList() {
 }
 
 const styles = StyleSheet.create({
-    container: { padding: 20 },
-    title: { fontSize: 22, marginBottom: 10 },
+    title: { fontSize: 22, marginBottom: 10, paddingVertical: 10 },
 
     input: {
         borderWidth: 1,
@@ -101,15 +102,15 @@ const styles = StyleSheet.create({
     },
 
     task: {
-  flexDirection: "row",
-  alignItems: "center",
-  marginTop: 10,
-  backgroundColor: "#f0f0f0",
-  padding: 10,
-  borderWidth: 1,
-  borderColor: "#ccc",
-  borderRadius: 5
-},
+        flexDirection: "row",
+        alignItems: "center",
+        marginTop: 10,
+        backgroundColor: "#f0f0f0",
+        padding: 10,
+        borderWidth: 1,
+        borderColor: "#ccc",
+        borderRadius: 5,
+    },
 
     checkbox: {
         width: 20,
